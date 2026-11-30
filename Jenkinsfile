@@ -35,7 +35,7 @@ pipeline {
             agent any
             steps {
                 sh '''
-                    docker build --target test-app -t python-app:test .
+                    docker build -f Dockerfile.test -t python-app:test .
                     docker run --rm -v "${WORKSPACE}:/app" python-app:test
                 '''    
             }
