@@ -35,11 +35,9 @@ pipeline {
             agent any
             steps {
                 sh '''
-                    python3 -m venv .venv
-                    . .venv/bin/active
-                    pip install --no-cache-dir -r requirements.txt pytest pytest-cov
-                    pytest --cov=app --cov-report=xml:coverage.xml
-                '''
+                    docker build --target test-app -t python-app:test .
+                    docker run --rm -v "${WORKSPACE}:/app" python-app:test
+                '''    
             }
         }
         stage('SonarQube'){
