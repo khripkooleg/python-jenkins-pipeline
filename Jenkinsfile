@@ -24,7 +24,7 @@ pipeline {
                     branches: [[name: "refs/tags/${params.GIT_TAG}"]],
                     extensions: [cleanBeforeCheckout()],
                     userRemoteConfigs: [[
-                        url: '',
+                        url: 'https://github.com/khripkooleg/python-jenkins-pipeline',
                         credentialsId: 'github-creds',
                         name: 'origin'
                     ]]
